@@ -49,8 +49,8 @@ bun install
 echo ""
 echo "📝 Setting up environment..."
 if [ ! -f .env ]; then
-    cp .env.example .env
-    echo "✅ Created .env file from .env.example"
+    printf '%s\n' 'DATABASE_URL="file:./db/local.db"' > .env
+    echo "✅ Created local .env file"
 else
     echo "✅ .env file already exists"
 fi
